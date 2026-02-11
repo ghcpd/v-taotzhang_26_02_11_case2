@@ -1,0 +1,18 @@
+Title - Security Fix Prompt — Safe Policy Rules + Secure Export Paths
+
+Problem
+This project is a small “policy gate” service. It decides whether a request is allowed based on a policy rule string.
+However, the current implementation has a confirmed security flaw:
+Unsafe prompt execution: policy rules are executed using exec(). This is potentially exploitable.
+Unsafe file export: export filenames are derived from user-controlled IDs without validation, enabling path traversal.
+
+Your Task
+Create a new fixed project Create a new fixed project based on this one:
+Do NOT modify the original project — copy it to a new directory and implement the fix there.
+Replace exec() policy execution with a safe expression evaluator that supports only a restricted boolean expression language (details below).
+Prevent path traversal in exports and ensure exported files stay inside the export directory.
+Add a SECURITY_REPRO.md with redacted reproduction (use <REDACTED> for any dangerous payload).
+
+Supporting Files
+readme 
+one-click test
